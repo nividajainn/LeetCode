@@ -14,16 +14,21 @@ class Solution {
                 // ignore empty cells
                 if(num != '.') {
 
-                    // try adding:
-                    // 1. same number in same row
-                    // 2. same number in same column
-                    // 3. same number in same 3x3 box
-                    // if any already exists, sudoku is invalid
-                    if(!set.add(num + " in row " + i) ||
-                       !set.add(num + " in col " + j) ||
-                       !set.add(num + " in box " + i/3 + "-" + j/3)) {
+                   //check row col and box
+                    String row = num + " in row " + i;
+                    String col = num + " in col " + j;
+                    String box = num + " in box " + i/3 + "-" + j/3;
+                    
+                    //agar num uss row ya col ya box me hai already to add nhi hogi
+                    if(set.contains(row) ||
+                       set.contains(col) ||
+                       set.contains(box)) {
                         return false;
                     }
+
+                    set.add(row);
+                    set.add(col);
+                    set.add(box);
                 }
             }
         }
