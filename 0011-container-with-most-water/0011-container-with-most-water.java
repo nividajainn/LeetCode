@@ -5,17 +5,22 @@ class Solution {
         int maxWater = 0;
 
         while(left<right){
-            int h = Math.min(height[left], height[right]);
-            int w = right - left;
-            int area = h*w;
-             maxWater = Math.max(maxWater, area);
+            
+            // Dono lines ki minimum height find karo
+            int minHeight = Math.min(height[left], height[right]);
 
-             if(height[left] < height[right]){
+            // Width * minimum height se area calculate karo
+            int area = (right - left) * minHeight;
+
+            // Maximum area update karo
+            maxWater = Math.max(maxWater, area);
+
+            if(height[left] < height[right]){
                 left++;
-             }
-             else{
+            }
+            else{
                 right--;
-             }
+            }
         }
         return maxWater;
     }
